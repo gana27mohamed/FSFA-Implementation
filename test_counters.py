@@ -1,20 +1,31 @@
-
+import unittest
 from counters import OverlappingCounter, ForbiddenCounter
 
-oc = OverlappingCounter()
-fc = ForbiddenCounter()
 
-# Test 1: Prefix and suffix do not overlap
-print("OC Test 1:", oc.is_valid(2, 4))
+class CounterTests(unittest.TestCase):
+    def setUp(self):
+        self.oc = OverlappingCounter()
+        self.fc = ForbiddenCounter()
 
-# Test 2: Prefix and suffix overlap
-print("OC Test 2:", oc.is_valid(4, 2))
+    def test_non_overlapping_positions_are_valid(self):
+        self.assertTrue(self.oc.is_valid(2, 2))
+        self.assertTrue(self.oc.is_valid(2, 5))
 
-# Test 3: Forbidden character does not exist
-text = "abxyzcd"
-print("FC Test 1:", fc.is_valid(text, 2, 5, "b"))
+    def test_overlapping_positions_are_invalid(self):
+        self.assertFalse(self.oc.is_valid(4, 2))
 
-# Test 4: Forbidden character exists
-text = "abxb ycd"
-print("FC Test 2:", fc.is_valid(text, 2, 6, "b"))
+    def test_forbidden_character_absent(self):
+        self.assertTrue(self.fc.is_valid("abxyzcd", 2, 5, "b"))
 
+    def test_forbidden_character_present(self):
+        self.assertFalse(self.fc.is_valid("abxb ycd", 2, 6, "b"))
+
+    def test_no_forbidden_character_configured(self):
+        self.assertTrue(self.fc.is_valid("abxyzcd", 2, 5, None))
+
+    def test_invalid_positions_are_rejected(self):
+        self.assertFalse(self.fc.is_valid("abc", 3, 2, "x"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

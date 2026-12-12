@@ -45,6 +45,7 @@ FSFA-Implementation/
 ├── compression.py
 ├── test_counters.py
 ├── test_compression.py
+├── test_fsfa.py
 ├── .gitignore
 └── README.md
 ```
@@ -60,7 +61,8 @@ FSFA-Implementation/
 | `counters.py` | Contains overlapping and forbidden-character validation helpers. |
 | `compression.py` | Implements default-state transition compression. |
 | `test_counters.py` | Tests the counter helper functions. |
-| `test_compression.py` | Tests compressed DFA behavior. |
+| `test_compression.py` | Tests compressed DFA behavior against DFA transitions. |
+| `test_fsfa.py` | Tests FSFA matching cases. |
 
 ## 5. Technologies Used
 
@@ -70,12 +72,14 @@ FSFA-Implementation/
 - Regular Expressions
 - Finite State Machines
 - Default-State Compression
+- Python unittest framework
 
 ## 6. Supported Pattern Examples
 
 The current parser supports specific simple regular expression structures, including:
 
 **Example 1:**
+
 ```text
 ab.*cd
 ```
@@ -86,6 +90,7 @@ This pattern contains:
 - No forbidden character.
 
 **Example 2:**
+
 ```text
 ab[^b]*bcd
 ```
@@ -102,6 +107,7 @@ Note: The parser supports these specific structures and is not a complete regula
 ### Requirements
 
 - Python 3 installed on your computer.
+- No external Python packages are required.
 
 ### Run the Program
 
@@ -113,19 +119,15 @@ python main.py
 
 Enter a supported regular expression and the input text when prompted.
 
-### Run Tests
+### Run All Automated Tests
 
-To test the compression module:
-
-```bash
-python test_compression.py
-```
-
-To test the counter functions:
+Execute:
 
 ```bash
-python test_counters.py
+python -m unittest -v
 ```
+
+The tests check counter validation, DFA/compressed-DFA transition equivalence, and FSFA matching cases.
 
 ## 8. Sample Execution
 
@@ -139,9 +141,12 @@ Input Text: xxab12cd yy abZZcd
 **Output:**
 
 ```text
+--- Pattern Analysis ---
 Prefix: ab
 Suffix: cd
 Forbidden character: None
+
+--- Matching Results ---
 
 Match 1:
 Matched text: ab12cd
@@ -149,16 +154,11 @@ Start position: 2
 End position: 8
 
 Match 2:
-Matched text: ab12cd yy abZZcd
-Start position: 2
-End position: 18
-
-Match 3:
 Matched text: abZZcd
 Start position: 12
 End position: 18
 
-Total matches: 3
+Total matches: 2
 ```
 
 ## 9. Implementation Scope and Limitations
@@ -169,6 +169,7 @@ Current limitations include:
 
 - The regular expression parser supports only specific pattern structures.
 - The implementation uses simplified prefix and suffix matching.
+- The matching policy selects the earliest valid suffix for each prefix and returns non-overlapping matches.
 - The counter helpers do not reproduce the complete dynamic counter mechanism described in the paper.
 - The full active-state-vector processing and FlagOC/FlagFC mechanisms are not implemented.
 - The implementation does not reproduce the complete Snort24 experimental evaluation.
